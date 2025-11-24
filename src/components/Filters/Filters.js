@@ -1,8 +1,31 @@
 import React from 'react'
+import Gender from '../Filters/Category/Gender';
+import Species from '../Filters/Category/Species';
+import Status from '../Filters/Category/Status';
+import { clear } from '@testing-library/user-event/dist/clear';
 
-const Filters = () => {
+const Filters = ({setStatus,setPageNumber,setGender,setSpecies}) => {
+  let clear = () =>{
+    setStatus("");
+    setPageNumber("");
+    setGender("");
+    setSpecies("");
+    window.location.reload(false);
+  };
   return (
-    <div>Filters Works!</div>
+    <div className="col-3">
+    <div className="text-center fw-bold fs-4 mb-2">Filters</div>
+    <div 
+    onClick={clear}
+    style={{cursor: "pointer"}} className="text-center text-decoration-underline text-primary">Clear Filters</div>
+    <div className="accordion" id="accordionExample">
+  
+  <Status setPageNumber={setPageNumber} setStatus={setStatus} />
+  <Species setPageNumber={setPageNumber} setSpecies={setSpecies}/>
+  <Gender setGender={setGender} />
+  
+</div>
+    </div>
   )
 }
 
