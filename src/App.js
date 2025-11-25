@@ -9,6 +9,7 @@ import Navbar from './components/Navbar/Navbar';
 import {BrowserRouter as Router , Routes , Route} from 'react-router-dom'
 import Episodes from './Pages/Episodes'
 import Locations from './Pages/Locations'
+import CardDetail from './components/Cards/CardDetail';
 function App() {
   return(
     <Router>
@@ -17,8 +18,11 @@ function App() {
         </div>
         <Routes>
           <Route path="/" element={<Home />}/>
+          <Route path="/:id" element={<CardDetail />}/>
           <Route path="/episodes" element={<Episodes />}/>
+          <Route path="/episodes/:id" element={<Episodes />}/>
           <Route path="/locations" element={<Locations />}/>
+          <Route path="/locations/:id" element={<Locations />}/>
         </Routes>
     </Router>
   )
@@ -43,7 +47,7 @@ const Home = () =>{
 
   return (
     <div className="App">
-    
+    <h1 className="text-center mb-4">Characters</h1>
       
       <Search setPageNumber={setPageNumber} setSearch={setSearch} />
 
@@ -55,7 +59,7 @@ const Home = () =>{
             setStatus={setStatus} setPageNumber={setPageNumber} />
           <div className="col-8">
             <div className="row">
-              <Cards results={results}/>
+              <Cards page = "/" results={results}/>
             </div>
           </div>
         </div>
