@@ -44,7 +44,7 @@ const Location = () => {
       <div className="row">
        
         <div
-          className="col-3"
+          className="col-lg-3 col-12"
           style={{
             position: "relative",
             zIndex: 1000,
@@ -60,7 +60,7 @@ const Location = () => {
         </div>
 
       
-        <div className="col-8">
+        <div className="col-lg-8 col-12">
           <div className="row">
             <Cards page="/location/" results={results} />
           </div>

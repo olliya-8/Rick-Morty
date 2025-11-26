@@ -18,13 +18,13 @@ const FilterBTN = ({name , index , items ,task , setPageNumber}) => {
         </style>
     <div className="form-check">
   <input
-  onClick={()=>
+  onChange={()=>
     {setPageNumber=(1);
         task(items);
     }
   }
   className="form-check-input x" type="radio" name={name} id={`${name}-${index}`} />
-  <label class="btn btn-outline-primary" for={`${name}-${index}`}>
+  <label class="btn btn-outline-primary" htmlFor={`${name}-${index}`}>
     {items}
   </label>
 </div>

@@ -2,7 +2,8 @@ import React from 'react'
 import FilterBTN from '../FilterBTN';
 
 const Species = ({setPageNumber,setSpecies}) => {
-  let species=["Human","Alien","Humanoid","Poopybutthole","Mythological","Unknown","Animal","Disease","Robot","Cronenberg","Planet"];
+  let species=["Human","Alien","Humanoid","Poopybutthole","Mythological",
+    "Unknown","Animal","Disease","Robot","Cronenberg","Planet"];
   return (
     <div className="accordion-item">
     <h2 className="accordion-header">
@@ -16,7 +17,8 @@ const Species = ({setPageNumber,setSpecies}) => {
            <FilterBTN 
            task={setSpecies}
            setPageNumber={setPageNumber}
-           key={index} name="species" index={index} items={items} />)
+           key={index} name="species" index={index} items={items} />
+          )
         )}
        
       </div>
